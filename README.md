@@ -25,16 +25,18 @@ The objective is to understand how SOC analysts collect security data, identify 
 - MITRE ATT&CK Framework
 - Git and GitHub
 
+
 ## Project Roadmap
 
-| Day | Activities |
-|---|---|
-| Day 1 | Repository setup and Microsoft Sentinel overview |
-| Day 2 | KQL query examples |
-| Day 3 | Failed login analysis |
-| Day 4 | Suspicious IP investigation |
-| Day 5 | Analytics rules and incident response |
-| Day 6 | Final documentation and validation |
+| Day | Activities | Status |
+|---|---|---|
+| Day 1 | Repository setup and Microsoft Sentinel overview | Completed |
+| Day 2 | KQL query development and documentation | Completed |
+| Day 3 | Failed login analysis | Planned |
+| Day 4 | Suspicious IP investigation | Planned |
+| Day 5 | Analytics rules and incident response | Planned |
+| Day 6 | Final documentation and validation | Planned |
+
 
 ## Repository Structure
 
@@ -71,9 +73,8 @@ All simulated data and demonstrations will be clearly identified. No real organi
 
 ## Project Status
 
-Day 1 - Repository setup and Microsoft Sentinel overview.
-
-More investigation scenarios and practical exercises will be added throughout the project.
+- Day 1: Repository setup and Microsoft Sentinel overview - Completed.
+- Day 2: Five KQL query examples and technical documentation - Completed.
 
 ## Author
 

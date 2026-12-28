@@ -1,0 +1,77 @@
+
+// =====================================================
+// PROJECT 3: MICROSOFT SENTINEL SOC LAB
+// DAY 2: KQL QUERY EXAMPLES
+// Author: Pavan Elaprolu
+// =====================================================
+
+// QUERY 1: Recent Sign-in Activity
+// Objective: Retrieve recent authentication events.
+
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| project TimeGenerated, UserPrincipalName,
+          AppDisplayName, IPAddress, ResultType
+| order by TimeGenerated desc
+| take 50
+
+// =====================================================
+// QUERY 2: Successful vs Failed Sign-in Summary
+// Objective: Compare authentication outcomes by application.
+
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| summarize
+    TotalAttempts = count(),
+    FailedAttempts = countif(tostring(ResultType) != "0"),
+    SuccessfulAttempts = countif(tostring(ResultType) == "0")
+    by AppDisplayName
+| order by FailedAttempts desc
+
+// =====================================================
+// QUERY 3: Top IP Addresses by Sign-in Activity
+// Objective: Identify IP addresses generating the most
+// authentication activity.
+
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where isnotempty(IPAddress)
+| summarize
+    TotalAttempts = count(),
+    UniqueUsers = dcount(UserPrincipalName)
+    by IPAddress
+| order by TotalAttempts desc
+| take 10
+
+// =====================================================
+// QUERY 4: Successful Sign-ins by Location
+// Objective: Analyze successful authentication activity
+// across geographical locations.
+
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where tostring(ResultType) == "0"
+| summarize
+    SuccessfulSignIns = count(),
+    UniqueIPs = dcount(IPAddress)
+    by Location
+| order by SuccessfulSignIns desc
+
+// =====================================================
+// QUERY 5: Windows Authentication Event Analysis
+// Objective: Examine successful and failed Windows
+// authentication events.
+
+SecurityEvent
+| where TimeGenerated >= ago(24h)
+| where EventID in (4624, 4625)
+| summarize
+    EventCount = count(),
+    UniqueAccounts = dcount(Account),
+    UniqueComputers = dcount(Computer)
+    by EventID
+| order by EventCount desc
+
+// =====================================================
+// END OF DAY 2 KQL QUERIES
+// =====================================================
