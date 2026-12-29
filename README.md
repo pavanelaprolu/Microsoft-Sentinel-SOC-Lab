@@ -26,16 +26,18 @@ The objective is to understand how SOC analysts collect security data, identify 
 - Git and GitHub
 
 
+
 ## Project Roadmap
 
 | Day | Activities | Status |
 |---|---|---|
-| Day 1 | Repository setup and Microsoft Sentinel overview | Completed |
-| Day 2 | KQL query development and documentation | Completed |
-| Day 3 | Failed login analysis | Planned |
+| Day 1 | Repository setup and Sentinel overview | Completed |
+| Day 2 | KQL query development | Completed |
+| Day 3 | Failed login analysis and detection queries | Completed |
 | Day 4 | Suspicious IP investigation | Planned |
 | Day 5 | Analytics rules and incident response | Planned |
 | Day 6 | Final documentation and validation | Planned |
+
 
 
 ## Repository Structure
@@ -74,7 +76,8 @@ All simulated data and demonstrations will be clearly identified. No real organi
 ## Project Status
 
 - Day 1: Repository setup and Microsoft Sentinel overview - Completed.
-- Day 2: Five KQL query examples and technical documentation - Completed.
+- Day 2: Five KQL query examples and documentation - Completed.
+- Day 3: Failed login analysis, four detection queries, and investigation report template - Completed.
 
 ## Author
 
