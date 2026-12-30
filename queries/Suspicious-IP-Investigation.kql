@@ -1,0 +1,135 @@
+
+// =====================================================
+// PROJECT 3: MICROSOFT SENTINEL SOC LAB
+// DAY 4: SUSPICIOUS IP INVESTIGATION
+// Author: Pavan Elaprolu
+// =====================================================
+
+// QUERY 1: Identify IPs with High Sign-in Activity
+// Objective: Identify source IPs generating high volumes
+// of authentication events.
+
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where isnotempty(IPAddress)
+| summarize
+    TotalAttempts = count(),
+    UniqueUsers = dcount(UserPrincipalName),
+    FailedAttempts = countif(ResultType != "0"),
+    SuccessfulAttempts = countif(ResultType == "0")
+    by IPAddress
+| where TotalAttempts >= 10
+| order by TotalAttempts desc
+
+// =====================================================
+// QUERY 2: Identify IPs Targeting Multiple Accounts
+// Objective: Investigate possible password spraying.
+
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType != "0"
+| where isnotempty(IPAddress)
+| summarize
+    FailedAttempts = count(),
+    TargetedAccounts = dcount(UserPrincipalName),
+    TargetedUsers = make_set(UserPrincipalName, 20)
+    by IPAddress
+| where TargetedAccounts >= 3
+| order by TargetedAccounts desc
+
+// =====================================================
+// QUERY 3: Detect Successful Sign-ins from New IPs
+// Objective: Identify successful authentication from
+// an IP not observed for the same user in the
+// previous 30-day baseline.
+
+let KnownIPs =
+    SigninLogs
+    | where TimeGenerated between (ago(30d) .. ago(1d))
+    | where isnotempty(IPAddress)
+    | summarize KnownIPList = make_set(IPAddress, 1000)
+        by UserPrincipalName;
+
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType == "0"
+| where isnotempty(IPAddress)
+| join kind=leftouter KnownIPs on UserPrincipalName
+| where isempty(KnownIPList)
+    or not(set_has_element(KnownIPList, IPAddress))
+| project
+    TimeGenerated,
+    UserPrincipalName,
+    IPAddress,
+    AppDisplayName,
+    LocationDetails
+| order by TimeGenerated desc
+
+// =====================================================
+// QUERY 4: Correlate Failed and Successful Logins
+// Objective: Find accounts with repeated failures
+// followed by a successful login from the same IP
+// within a 24-hour investigation window.
+
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where isnotempty(IPAddress)
+| summarize
+    FailedAttempts = countif(ResultType != "0"),
+    SuccessfulAttempts = countif(ResultType == "0"),
+    FirstFailure = minif(TimeGenerated, ResultType != "0"),
+    FirstSuccess = minif(TimeGenerated, ResultType == "0")
+    by IPAddress, UserPrincipalName
+| where FailedAttempts >= 5
+    and SuccessfulAttempts >= 1
+    and FirstSuccess > FirstFailure
+| project
+    IPAddress,
+    UserPrincipalName,
+    FailedAttempts,
+    SuccessfulAttempts,
+    FirstFailure,
+    FirstSuccess
+| order by FailedAttempts desc
+
+// =====================================================
+// QUERY 5: Match Sign-in IPs with Threat Intelligence
+// Objective: Correlate authentication IP addresses
+// with active Microsoft Sentinel threat indicators.
+//
+// Requirement: ThreatIntelIndicators table must contain
+// ingested threat intelligence data.
+
+let TI =
+    ThreatIntelIndicators
+    | where IsActive == true
+    | where IsDeleted == false
+    | where Revoked == false
+    | where ObservableKey == "ipv4-addr:value"
+    | where isnull(ValidUntil) or ValidUntil > now()
+    | project
+        ThreatIP = ObservableValue,
+        Confidence,
+        ThreatValidFrom = ValidFrom,
+        ThreatValidUntil = ValidUntil,
+        ThreatPattern = Pattern;
+
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where isnotempty(IPAddress)
+| join kind=inner TI on $left.IPAddress == $right.ThreatIP
+| project
+    TimeGenerated,
+    UserPrincipalName,
+    IPAddress,
+    AppDisplayName,
+    ResultType,
+    Confidence,
+    ThreatValidFrom,
+    ThreatValidUntil,
+    ThreatPattern
+| order by Confidence desc
+
+// =====================================================
+// END OF DAY 4 SUSPICIOUS IP INVESTIGATION
+// =====================================================

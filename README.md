@@ -31,12 +31,13 @@ The objective is to understand how SOC analysts collect security data, identify 
 
 | Day | Activities | Status |
 |---|---|---|
-| Day 1 | Repository setup and Sentinel overview | Completed |
+| Day 1 | Repository setup and Microsoft Sentinel overview | Completed |
 | Day 2 | KQL query development | Completed |
-| Day 3 | Failed login analysis and detection queries | Completed |
-| Day 4 | Suspicious IP investigation | Planned |
+| Day 3 | Failed login analysis | Completed |
+| Day 4 | Suspicious IP investigation and threat intelligence correlation | Completed |
 | Day 5 | Analytics rules and incident response | Planned |
 | Day 6 | Final documentation and validation | Planned |
+
 
 
 
@@ -76,8 +77,9 @@ All simulated data and demonstrations will be clearly identified. No real organi
 ## Project Status
 
 - Day 1: Repository setup and Microsoft Sentinel overview - Completed.
-- Day 2: Five KQL query examples and documentation - Completed.
-- Day 3: Failed login analysis, four detection queries, and investigation report template - Completed.
+- Day 2: Five practical KQL query examples and documentation - Completed.
+- Day 3: Failed login analysis and detection queries - Completed.
+- Day 4: Suspicious IP investigation, five KQL queries, and investigation report - Completed.
 
 ## Author
 
