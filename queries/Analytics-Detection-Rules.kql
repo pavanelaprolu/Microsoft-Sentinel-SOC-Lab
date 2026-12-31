@@ -1,0 +1,68 @@
+
+// =====================================================
+// PROJECT 3: MICROSOFT SENTINEL SOC LAB
+// DAY 5: ANALYTICS DETECTION RULES
+// Author: Pavan Elaprolu
+// =====================================================
+
+// RULE 1: Multiple Failed Login Attempts
+// Detection: Five or more failed sign-ins from the
+// same source IP against the same account in 10 minutes.
+//
+// Suggested severity: Medium
+// MITRE ATT&CK: T1110 - Brute Force
+
+SigninLogs
+| where TimeGenerated >= ago(10m)
+| where ResultType != "0"
+| where isnotempty(IPAddress)
+| summarize
+    FailedAttempts = count(),
+    FirstAttempt = min(TimeGenerated),
+    LastAttempt = max(TimeGenerated),
+    FailureReasons = make_set(ResultDescription, 10)
+    by IPAddress, UserPrincipalName
+| where FailedAttempts >= 5
+| project
+    TimeGenerated = LastAttempt,
+    IPAddress,
+    UserPrincipalName,
+    FailedAttempts,
+    FirstAttempt,
+    LastAttempt,
+    FailureReasons
+| order by FailedAttempts desc
+
+// =====================================================
+// RULE 2: One IP Targeting Multiple User Accounts
+// Detection: Three or more different accounts receiving
+// failed sign-in attempts from the same IP within 1 hour.
+//
+// Suggested severity: High
+// MITRE ATT&CK: T1110.003 - Password Spraying
+
+SigninLogs
+| where TimeGenerated >= ago(1h)
+| where ResultType != "0"
+| where isnotempty(IPAddress)
+| summarize
+    FailedAttempts = count(),
+    TargetedAccounts = dcount(UserPrincipalName),
+    TargetedUsers = make_set(UserPrincipalName, 20),
+    FirstAttempt = min(TimeGenerated),
+    LastAttempt = max(TimeGenerated)
+    by IPAddress
+| where TargetedAccounts >= 3
+| project
+    TimeGenerated = LastAttempt,
+    IPAddress,
+    FailedAttempts,
+    TargetedAccounts,
+    TargetedUsers,
+    FirstAttempt,
+    LastAttempt
+| order by TargetedAccounts desc
+
+// =====================================================
+// END OF DAY 5 DETECTION RULES
+// =====================================================
