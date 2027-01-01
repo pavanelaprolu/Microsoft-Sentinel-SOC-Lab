@@ -1,90 +1,172 @@
 
 # Microsoft Sentinel SOC Lab
 
+**A Practical SIEM Investigation and Detection Engineering Project**
+
 ## Project Overview
 
-This project demonstrates a hands-on Security Operations Center (SOC) lab using Microsoft Sentinel, Microsoft's cloud-native Security Information and Event Management (SIEM) solution.
+This repository contains a six-day Microsoft Sentinel SOC lab focused on security monitoring, KQL-based threat investigation, authentication analysis, suspicious IP investigation, analytics rule development, and incident response workflows.
 
-The objective is to understand how SOC analysts collect security data, identify suspicious activities, investigate threats using Kusto Query Language (KQL), and respond to security incidents.
+The project demonstrates foundational skills relevant to Security Operations Center (SOC) Analyst L1 and Security Analyst roles.
 
 ## Project Objectives
 
-- Understand Microsoft Sentinel architecture and capabilities.
-- Learn and practice Kusto Query Language (KQL).
+- Understand Microsoft Sentinel SIEM architecture.
+- Develop practical KQL investigation queries.
 - Analyze failed authentication attempts.
-- Investigate suspicious IP addresses.
-- Understand and develop analytics rules.
-- Document incident investigation and response workflows.
+- Investigate suspicious IP activity.
+- Understand threat intelligence correlation.
+- Develop analytics detection rule logic.
+- Document SOC incident response workflows.
 
 ## Technologies and Tools
 
-- Microsoft Sentinel
-- Microsoft Azure / Microsoft Defender portal
-- Azure Log Analytics
-- Kusto Query Language (KQL)
-- MITRE ATT&CK Framework
-- Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Microsoft Sentinel | SIEM and security monitoring |
+| Azure Log Analytics | Log querying and analysis |
+| KQL | Security investigation queries |
+| Microsoft Entra ID | Authentication event source |
+| MITRE ATT&CK | Threat technique mapping |
+| Git | Version control |
+| GitHub | Project documentation and portfolio |
 
+## Project Modules
 
+### Day 1 - Microsoft Sentinel Overview
 
+- Repository setup.
+- Sentinel architecture fundamentals.
+- SIEM and SOAR concepts.
 
-## Project Roadmap
+### Day 2 - KQL Query Development
 
-| Day | Activities | Status |
-|---|---|---|
-| Day 1 | Repository setup and Microsoft Sentinel overview | Completed |
-| Day 2 | KQL query development | Completed |
-| Day 3 | Failed login analysis | Completed |
-| Day 4 | Suspicious IP investigation | Completed |
-| Day 5 | Analytics rules and incident response | Completed |
-| Day 6 | Final documentation and validation | Planned |
+- Authentication monitoring.
+- Successful and failed sign-in analysis.
+- IP activity aggregation.
+- Windows authentication event analysis.
 
+### Day 3 - Failed Login Analysis
 
+- Repeated failed login detection.
+- Targeted account identification.
+- Potential brute-force investigation.
+- Password spraying analysis.
 
+### Day 4 - Suspicious IP Investigation
+
+- High-volume IP activity.
+- Multiple-account targeting.
+- New source IP investigation.
+- Threat intelligence correlation.
+
+### Day 5 - Analytics Rules and Incident Response
+
+- Scheduled detection rule development.
+- Alert and incident concepts.
+- Incident severity and classification.
+- SOC incident response workflow.
+
+### Day 6 - Final Validation
+
+- Repository audit.
+- Architecture documentation.
+- Final project report.
+- Documentation review.
 
 ## Repository Structure
 
 ```text
-data/        - Raw and processed lab datasets
-docs/        - Technical documentation
-queries/     - KQL hunting and detection queries
-scripts/     - Supporting analysis scripts
-reports/     - Investigation reports
-screenshots/ - Lab evidence and screenshots
+Microsoft-Sentinel-SOC-Lab/
+│
+├── README.md
+├── .gitignore
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── docs/
+│   ├── Microsoft-Sentinel-Overview.md
+│   ├── Microsoft-Sentinel-Architecture.md
+│   ├── KQL-Query-Guide.md
+│   ├── Failed-Login-Investigation.md
+│   ├── Suspicious-IP-Investigation.md
+│   └── Analytics-Rules-Incident-Response.md
+│
+├── queries/
+│   ├── KQL-Query-Examples.kql
+│   ├── Failed-Login-Detection.kql
+│   ├── Suspicious-IP-Investigation.kql
+│   └── Analytics-Detection-Rules.kql
+│
+├── scripts/
+│
+├── reports/
+│   ├── Day-03-Failed-Login-Report.md
+│   ├── Day-04-Suspicious-IP-Report.md
+│   ├── Day-05-Incident-Response-Report.md
+│   └── Final-Project-Report.md
+│
+└── screenshots/
 ```
 
-## Investigation Scenarios
+## Key Investigation Scenarios
 
-1. Failed Login Analysis
-2. Suspicious IP Investigation
-3. Authentication Activity Monitoring
-4. Threat Detection using Analytics Rules
-5. Incident Investigation and Response
+1. Failed authentication monitoring.
+2. Repeated login failure analysis.
+3. Potential brute-force detection.
+4. Password spraying investigation.
+5. Suspicious source IP analysis.
+6. Threat intelligence matching.
+7. Security alert and incident response.
+
+## MITRE ATT&CK Mapping
+
+- T1110 - Brute Force
+- T1110.001 - Password Guessing
+- T1110.003 - Password Spraying
+
+## Important Project Notes
+
+This repository contains documented lab exercises and KQL detection logic.
+
+Execution of the queries requires the relevant Microsoft Sentinel workspace tables and data connectors.
+
+Actual portal deployment and generated alert evidence should only be claimed when verified in a configured environment.
+
+No confidential organizational logs, credentials, or access tokens should be published.
 
 ## Learning Outcomes
 
-- Understanding cloud-based SIEM operations.
-- Writing and interpreting KQL queries.
-- Identifying suspicious authentication patterns.
-- Investigating security events.
-- Understanding SOC incident management.
-
-## Lab Methodology
-
-This repository may contain simulated security events and practical lab exercises.
-
-All simulated data and demonstrations will be clearly identified. No real organizational logs, credentials, or confidential information will be published.
-
-## Project Status
-
-- Day 1: Microsoft Sentinel overview and repository setup - Completed.
-- Day 2: Practical KQL query development - Completed.
-- Day 3: Failed login analysis and detection - Completed.
-- Day 4: Suspicious IP investigation and threat intelligence - Completed.
-- Day 5: Analytics detection rules and incident response workflow - Completed.
+- SIEM fundamentals.
+- KQL security investigation.
+- Authentication log analysis.
+- Suspicious IP investigation.
+- Threat intelligence concepts.
+- Detection engineering.
+- SOC incident management.
+- Security investigation documentation.
 
 ## Author
 
-Pavan Kumar
+**Pavan Elaprolu**
 
 GitHub: https://github.com/pavanelaprolu
+
+## Project Status
+
+Six-day project documentation and investigation exercises completed.
+
+Repository validation and practical execution evidence are maintained separately.
+
+## References
+
+- Microsoft Sentinel:
+  https://learn.microsoft.com/en-us/azure/sentinel/
+
+- Kusto Query Language:
+  https://learn.microsoft.com/en-us/kusto/query/
+
+- MITRE ATT&CK:
+  https://attack.mitre.org/
